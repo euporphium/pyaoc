@@ -1,6 +1,7 @@
 import heapq
 import math
 
+
 def solve(data: list[str]) -> int:
     """
     # Compute all pairwise distances between junction boxes and connect pairs
@@ -14,7 +15,9 @@ def solve(data: list[str]) -> int:
     distances = []
     for i in range(len(coords)):
         for j in range(i + 1, len(coords)):
-            heapq.heappush(distances, (math.dist(coords[i], coords[j]), (coords[i], coords[j])))
+            heapq.heappush(
+                distances, (math.dist(coords[i], coords[j]), (coords[i], coords[j]))
+            )
 
     graph = {c: set() for c in coords}
 

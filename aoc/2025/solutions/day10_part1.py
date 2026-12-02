@@ -1,6 +1,7 @@
 import re
 from itertools import combinations
 
+
 def solve(data: list[str]) -> int:
     """
     For each line, find the minimum number of buttons needed to XOR to the target pattern.
@@ -14,6 +15,7 @@ def solve(data: list[str]) -> int:
 
     return total
 
+
 def min_presses(target: int, buttons: list[int]) -> int | None:
     n = len(buttons)
     for i in range(1, n + 1):
@@ -24,6 +26,7 @@ def min_presses(target: int, buttons: list[int]) -> int | None:
             if xor == target:
                 return i
     return None
+
 
 def parse_line(line: str):
     tokens = re.findall(r"(\[.*?]|\(.*?\))", line)
@@ -39,9 +42,11 @@ def parse_line(line: str):
 
     return target, buttons
 
+
 def pattern_to_bits(pattern: str) -> int:
     core = pattern.strip("[]")
     return int(core.replace(".", "0").replace("#", "1"), 2)
+
 
 def button_schematic_to_bits(schematic: tuple[int, ...], width: int) -> int:
     return sum(1 << (width - 1 - i) for i in schematic)

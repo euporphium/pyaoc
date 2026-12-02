@@ -1,5 +1,6 @@
 from collections import deque
 
+
 def solve(data: list[str]) -> int:
     """
     Iteratively remove rolls of paper ('@') with fewer than four neighbors,
@@ -26,7 +27,9 @@ def solve(data: list[str]) -> int:
     for row in range(len(data)):
         for col in range(len(data[row])):
             if data[row][col] == "@":
-                neighbor_count = sum(data[nr][nc] == "@" for nr, nc in get_neighbors(row, col))
+                neighbor_count = sum(
+                    data[nr][nc] == "@" for nr, nc in get_neighbors(row, col)
+                )
                 counts[row][col] = neighbor_count
                 if neighbor_count < 4:
                     q.append((row, col))

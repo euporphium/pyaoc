@@ -1,5 +1,6 @@
 import math
 
+
 def solve(data: list[str]) -> int:
     """
     Solve the cephalopod right‑to‑left worksheet. Each column of digits forms a
@@ -14,7 +15,7 @@ def solve(data: list[str]) -> int:
     total = 0
     current = []
     for col in reversed(transposed):
-        raw = ''.join(col[:-1]).strip()
+        raw = "".join(col[:-1]).strip()
 
         if not raw:
             continue
@@ -22,8 +23,8 @@ def solve(data: list[str]) -> int:
         current.append(int(raw))
 
         op = col[-1]
-        if op in ['*', '+']:
-            total += math.prod(current) if op == '*' else sum(current)
+        if op in ["*", "+"]:
+            total += math.prod(current) if op == "*" else sum(current)
             current = []
 
     return total
