@@ -1,8 +1,8 @@
-from datetime import datetime
 import importlib
 import json
-from pathlib import Path
 import time
+from datetime import datetime
+from pathlib import Path
 
 
 def get_input_path(year: int, day: int, part: int) -> Path:
@@ -52,11 +52,20 @@ def run_solver(year: int, day: int, part: int) -> None:
     module_name = f"aoc.{year}.solutions.day{day:02d}_part{part}"
     try:
         solver = importlib.import_module(module_name)
-    except ModuleNotFoundError:
+    except ModuleNotFoundError as e:
+        # Only the solver (or its year package) being absent means "not found";
+        # a missing import inside the solver is a real error and must surface.
+        if e.name is None or not f"{module_name}.".startswith(f"{e.name}."):
+            raise
         print(f"Solver module not found: {module_name}")
         return
 
-    input_path = get_input_path(year, day, part)
+    try:
+        input_path = get_input_path(year, day, part)
+    except FileNotFoundError as e:
+        print(f"{e} (expected aoc/{year}/inputs/day{day:02d}.txt)")
+        return
+
     with open(input_path, encoding="utf-8") as f:
         data = f.read().splitlines()
 
@@ -67,7 +76,7 @@ def run_solver(year: int, day: int, part: int) -> None:
 
     try:
         result = solver.solve(data)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - report any solver failure with its runtime
         print(f"Solver crashed: {e}")
         end = time.perf_counter()
         runtime_ms = (end - start) * 1000
