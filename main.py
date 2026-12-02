@@ -1,5 +1,7 @@
 import argparse
 import sys
+from datetime import date
+
 from utils import run_solver
 
 
@@ -8,8 +10,8 @@ def main():
     parser.add_argument(
         "--year",
         type=int,
-        default=2025,
-        help="Year of the Advent of Code (default: 2025)",
+        default=date.today().year,
+        help="Year of the Advent of Code (default: current year)",
     )
 
     parser.add_argument("day", type=int, help="Day of the challenge")

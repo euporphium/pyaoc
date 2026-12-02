@@ -4,7 +4,7 @@ Python-based Advent of Code solver with automatic input handling and timing.
 
 ## Requirements
 
-- Python 3.14+
+- Python 3.15+
 - [uv](https://docs.astral.sh/uv/) package manager
 
 ## Running Solutions
@@ -17,19 +17,19 @@ uv run main.py <day> <part>
 uv run main.py 1 1      # Day 1, Part 1
 uv run main.py 1 2      # Day 1, Part 2
 
-# Specify a different year (default: 2025)
-uv run main.py --year 2024 1 1
+# Specify a different year (default: the current year)
+uv run main.py --year 2025 1 1
 ```
 
 ## Project Structure
 
 ```
 aoc/
-  2025/
-    inputs/          # Puzzle inputs
-    metadata/        # Solution results and timing
+  2026/
+    inputs/          # Puzzle inputs (day01.txt, ...; not committed)
+    metadata/        # Solution results and timing (not committed)
     solutions/       # Solution files (day01_part1.py, day01_part2.py, etc.)
-  2024/
+  2025/
     ...
 ```
 

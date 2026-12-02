@@ -9,14 +9,14 @@ def solve(data: list[str]) -> int:
     Returns the total number of times a splitter causes a beam to split.
     """
 
-    beam = {data[0].index('S')}
+    beam = {data[0].index("S")}
     splits = 0
 
     for line in data[1:]:
         next_beam = set()
 
         for b in beam:
-            if line[b] == '^':
+            if line[b] == "^":
                 splits += 1
 
                 if b - 1 >= 0:

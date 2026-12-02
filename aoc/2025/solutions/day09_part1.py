@@ -5,13 +5,12 @@ def solve(data: list[str]) -> int:
     The function calculates and returns the maximum area among all such rectangles.
     """
 
-    red_tiles = [tuple(map(int, line.split(','))) for line in data]
+    red_tiles = [tuple(map(int, line.split(","))) for line in data]
     largest_area = 0
 
     for i, (x1, y1) in enumerate(red_tiles):
-        for x2, y2 in red_tiles[i + 1:]:
+        for x2, y2 in red_tiles[i + 1 :]:
             area = (abs(x1 - x2) + 1) * (abs(y1 - y2) + 1)
-            if area > largest_area:
-                largest_area = area
+            largest_area = max(largest_area, area)
 
     return largest_area

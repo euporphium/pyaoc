@@ -1,4 +1,5 @@
-from functools import lru_cache
+from functools import cache
+
 
 def solve(data: list[str]) -> int:
     """
@@ -12,13 +13,13 @@ def solve(data: list[str]) -> int:
         key, right_side = line.split(": ")
         graph[key] = right_side.split()
 
-    @lru_cache(maxsize=None)
+    @cache
     def dfs(node: str, v_dac=False, v_fft=False) -> int:
-        if node == 'out' and v_dac and v_fft:
+        if node == "out" and v_dac and v_fft:
             return 1
         total = 0
         for child in graph.get(node, []):
-            total += dfs(child, v_dac or node == 'dac', v_fft or node == 'fft')
+            total += dfs(child, v_dac or node == "dac", v_fft or node == "fft")
         return total
 
-    return dfs('svr')
+    return dfs("svr")

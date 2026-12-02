@@ -16,7 +16,6 @@ def solve(data: list[str]) -> int:
                 stack.pop()
                 to_remove -= 1
             stack.append(ch)
-        total += int(''.join(stack[:keep]))
-
+        total += int("".join(stack[:keep]))
 
     return total

@@ -1,6 +1,7 @@
 import heapq
 import math
 
+
 def solve(data: list[str]) -> int:
     """
     # Compute distances for all coordinate pairs (brute-force) to find the 1000 shortest links.
@@ -16,7 +17,9 @@ def solve(data: list[str]) -> int:
     distances = []
     for i in range(len(coords)):
         for j in range(i + 1, len(coords)):
-            heapq.heappush(distances, (math.dist(coords[i], coords[j]), (coords[i], coords[j])))
+            heapq.heappush(
+                distances, (math.dist(coords[i], coords[j]), (coords[i], coords[j]))
+            )
 
     # build graph from the shortest distances
     graph = {}

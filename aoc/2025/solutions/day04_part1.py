@@ -22,7 +22,9 @@ def solve(data: list[str]) -> int:
     for row in range(len(data)):
         for col in range(len(data[row])):
             if data[row][col] == "@":
-                neighbor_count = sum(data[nr][nc] == "@" for nr, nc in get_neighbors(row, col))
+                neighbor_count = sum(
+                    data[nr][nc] == "@" for nr, nc in get_neighbors(row, col)
+                )
                 if neighbor_count < 4:
                     total += 1
 

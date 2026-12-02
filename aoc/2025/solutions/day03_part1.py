@@ -10,9 +10,8 @@ def solve(data: list[str]) -> int:
     for line in data:
         first_idx = max(range(len(line) - 1), key=lambda i: int(line[i]))
         first = int(line[first_idx])
-        second = max(map(int, line[first_idx + 1:]))
+        second = max(map(int, line[first_idx + 1 :]))
 
         total += 10 * first + second
-
 
     return total

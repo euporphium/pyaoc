@@ -1,5 +1,6 @@
 import math
 
+
 def solve(data: list[str]) -> int:
     """
     Parse a grid of vertically arranged math problems and compute their results.

@@ -1,4 +1,5 @@
-from functools import lru_cache
+from functools import cache
+
 
 def solve(data: list[str]) -> int:
     """
@@ -12,7 +13,7 @@ def solve(data: list[str]) -> int:
     rows, cols = len(data), len(data[0])
     start_col = data[0].index("S")
 
-    @lru_cache(maxsize=None)
+    @cache
     def count_timelines(row: int, col: int) -> int:
         if row >= rows:
             return 1
@@ -26,6 +27,7 @@ def solve(data: list[str]) -> int:
         return count_timelines(row + 1, col)
 
     return count_timelines(1, start_col)
+
 
 # NOTE: AI-assisted optimization / structure reference
 def solve_bottom_up(data: list[str]) -> int:

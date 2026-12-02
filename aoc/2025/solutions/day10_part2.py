@@ -3,6 +3,7 @@
 import re
 from functools import lru_cache
 from itertools import combinations
+
 from .day10_part1 import button_schematic_to_bits
 
 
@@ -26,7 +27,9 @@ def parse_line(line: str):
     return buttons, target
 
 
-def find_parity_solutions(target_bits: int, buttons: list[int]) -> list[tuple[int, int]]:
+def find_parity_solutions(
+    target_bits: int, buttons: list[int]
+) -> list[tuple[int, int]]:
     results = []
     for i in range(len(buttons) + 1):
         for combo in combinations(range(len(buttons)), i):
@@ -40,9 +43,9 @@ def find_parity_solutions(target_bits: int, buttons: list[int]) -> list[tuple[in
 
 
 @lru_cache(None)
-def _min_presses_cached(target: tuple[int, ...],
-                        button_masks: tuple[int, ...],
-                        width: int) -> int:
+def _min_presses_cached(
+    target: tuple[int, ...], button_masks: tuple[int, ...], width: int
+) -> int:
     if all(v == 0 for v in target):
         return 0
 

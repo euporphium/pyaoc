@@ -19,6 +19,7 @@ def solve(data: list[str]) -> int:
 
     return total
 
+
 # NOTE: AI-assisted optimization / structure reference
 def solve_better(data: list[str]) -> int:
     """
